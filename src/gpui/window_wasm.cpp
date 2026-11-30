@@ -975,6 +975,19 @@ void AppDrag(Window* win) {
     (void)win;
 }
 
+void WindowResize(Window* win, float w, float h) {
+    if (!win || !win->plat || w <= 0 || h <= 0) {
+        return;
+    }
+    // The canvas is CSS-sized to the page: there is no canvas resize call to
+    // make, only the recorded content size the pointer mapping reads.
+    win->plat->cssW = (int)w;
+    win->plat->cssH = (int)h;
+}
+
+void AppHide(App*) {}
+
+void AppUnhide(App*) {}
 void AppSetTitle(Window* win, Str title) {
     (void)win;
     if (title.s) {
@@ -1876,6 +1889,21 @@ int AppRun(App* app) {
     return app->exitCode;
 }
 
+// cx.displays(): one screen, the canvas box. A tab has one display, and the
+// page's viewport is what bounds it.
+int AppDisplayCount(App*) {
+    return 1;
+}
+
+ScreenBounds AppDisplayBoundsAt(App*, int ix) {
+    if (ix != 0) {
+        return {};
+    }
+    if (gWin && gWin->plat) {
+        return {0, 0, gWin->plat->cssW, gWin->plat->cssH};
+    }
+    return {};
+}
 } // namespace gpui
 
 // The process entry point. Examples implement GpuiMain(argc, argv).

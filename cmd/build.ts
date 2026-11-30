@@ -167,6 +167,33 @@ export function hostPlatform(): Platform | null {
 /** One .cpp under examples/, built as one binary. */
 export const simpleExamples = [
   "hello_world",
+  "gpui/hello_world",
+  "gpui/tree",
+  "gpui/active_state_bug",
+  "gpui/ownership_post",
+  "gpui/scrollable",
+  "gpui/grid_layout",
+  "gpui/mouse_pressure",
+  "gpui/text_layout",
+  "gpui/text_wrapper",
+  "gpui/uniform_list",
+  "gpui/pattern",
+  "gpui/on_window_close_quit",
+  "gpui/set_menus",
+  "gpui/focus_visible",
+  "gpui/popover",
+  "gpui/anchor",
+  "gpui/list_example",
+  "gpui/tab_stop",
+  "gpui/drag_drop",
+  "gpui/shadow",
+  "gpui/animation",
+  "gpui/window_movable",
+  "gpui/painting",
+  "gpui/gradient",
+  "gpui/window_positioning",
+  "gpui/window",
+  "gpui/opacity",
   "window_title",
   "dialog_overlay",
   "focus_trap",
@@ -1521,6 +1548,10 @@ function buildOne(name: string, tc: Toolchain, f: BuildFlags, fail: (msg: string
   const cflags = cflagsFor(tc, f, fail);
   const quickjsCflags = quickjsCflagsFor(tc, f, fail);
   const outFile = join(dir, outFileName(tc.plat, name));
+  // An example may live in a subdirectory (examples/gpui/<name>): the
+  // binary keeps that subdirectory under the output dir, which the
+  // linker needs to exist.
+  mkdirSync(join(root, dirname(outFile)), { recursive: true });
   const cfg = `${f.debug ? "dbg" : "rel"}${f.asan ? "+asan" : ""}`;
   console.log(`Building ${name} (${cfg}, ${tc.label}) -> ${outFile}`);
 
