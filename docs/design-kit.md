@@ -4,7 +4,8 @@
 `gpui::component`（通常写 `component::`）。它建立在 `src/base` 与 `src/gpui` 之上，
 是"有样式、有设计系统"的那一层。
 
-配套文档：`docs/design-gpui.md`（下层框架）。
+配套文档：`docs/design-gpui.md`（下层框架）、`docs/design-kit-components.md`
+（66 个控件逐个说明：功能、真实签名、真实用法、所属画廊页）。
 
 ---
 
