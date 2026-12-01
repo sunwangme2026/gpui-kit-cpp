@@ -4,6 +4,11 @@
 `gpui::component`（通常写 `component::`）。它建立在 `src/base` 与 `src/gpui` 之上，
 是"有样式、有设计系统"的那一层。
 
+
+> 官方中文文档已抓到本地：docs/official/<控件>.md（80 页，来自 gpui-kit.com，
+> CC BY 4.0，原样转载）。查“这个控件怎么用、有哪些变体”看那里；
+> 查“C++ 里叫什么、签名是什么”看 docs/design-kit-components.md。
+
 配套文档：`docs/design-gpui.md`（下层框架）、`docs/design-kit-components.md`
 （66 个控件逐个说明：功能、真实签名、真实用法、所属画廊页）。
 
